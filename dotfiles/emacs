@@ -73,6 +73,12 @@
   :init
     (savehist-mode))
 
+(use-package recentf
+  :ensure t
+  :defer t
+  :init
+    (recentf-mode 1))
+
 ;; Completion/minibuffer
 ;;;;;;;;;;;;;;;;;;;;;;;;
 
