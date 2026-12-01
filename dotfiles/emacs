@@ -16,6 +16,7 @@
     (backward-delete-char-untabify-method 'hungry)
     (enable-recursive-minibuffers t)
   :bind
+    ("C-c c" . compile)
     ("<f5>" . recompile)
     ("C-M-j" . join-line)
   :config
