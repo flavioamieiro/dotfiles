@@ -15,6 +15,14 @@
     (httpd-port 8888)
     (backward-delete-char-untabify-method 'hungry)
     (enable-recursive-minibuffers t)
+    (x-select-enable-clipboard t)
+    (x-select-enable-primary t)
+    (save-interprogram-paste-before-kill t)
+    (mouse-yank-at-point t)
+    (apropos-do-all t)
+    (save-place-file (concat user-emacs-directory "places"))
+    (backup-directory-alist `(("." . ,(concat user-emacs-directory
+                                                 "backups"))))
   :bind
     ("C-c c" . compile)
     ("<f5>" . recompile)
@@ -24,6 +32,9 @@
       (lambda (v) '(string-prefix-p "DJANGO_SETTINGS_MODULE=" v)))
     (put 'elpy-test-runner 'safe-local-variable (lambda (_) t))
     (put 'downcase-region 'disabled nil)
+    (menu-bar-mode -1)
+    (tool-bar-mode -1)
+    (scroll-bar-mode -1)
   :hook
     (after-init . global-auto-revert-mode)
     (after-init . global-company-mode)
@@ -46,9 +57,6 @@
   :hook
     (after-init . global-whitespace-mode)
     (before-save . delete-trailing-whitespace))
-
-(use-package better-defaults
-  :ensure t)
 
 (use-package fancy-compilation
   :ensure t
@@ -115,6 +123,7 @@
     ("M-s f" . consult-find)
     ("M-s g" . consult-grep)
     ("M-s G" . consult-git-grep)
+    ("C-s" . consult-line)
     ("M-s l" . consult-line)
     ("M-s L" . consult-line-multi)
     ("M-s k" . consult-keep-lines)
