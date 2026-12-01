@@ -398,6 +398,26 @@
   :bind-keymap
     ("C-c C-g d" . org-roam-dailies-map))
 
+(use-package consult-org-roam
+   :ensure t
+   :defer t
+   :after org-roam
+   :custom
+     (consult-org-roam-grep-func #'consult-ripgrep)
+     (consult-org-roam-buffer-narrow-key ?r)
+     (consult-org-roam-buffer-after-buffers t)
+   :config
+     (consult-customize
+       consult-org-roam-forward-links
+       :preview-key "M-.")
+     (consult-org-roam-mode 1)
+   :bind
+     ("C-c n e" . consult-org-roam-file-find)
+     ("C-c n b" . consult-org-roam-backlinks)
+     ("C-c n B" . consult-org-roam-backlinks-recursive)
+     ("C-c n l" . consult-org-roam-forward-links)
+     ("C-c n r" . consult-org-roam-search))
+
 (use-package org-download
   :ensure t
   :defer t
